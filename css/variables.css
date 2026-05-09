@@ -1,0 +1,55 @@
+/* =============================================
+   variables.css — KnowFlow Design Tokens
+   Tüm renk, tipografi ve spacing değerleri burada.
+   Bir rengi değiştirmek için yalnızca bu dosyayı düzenle.
+   ============================================= */
+
+:root {
+  /* === Backgrounds === */
+  --bg:       #0D0D0E;   /* Ana sayfa zemini */
+  --bg2:      #141416;   /* Sidebar / sağ panel zemini */
+  --bg3:      #1C1C1F;   /* Input, hover, kart arka planı */
+
+  /* === Borders === */
+  --border:   #2A2A2F;   /* Varsayılan kenarlık */
+  --border2:  #333338;   /* Hover kenarlık */
+
+  /* === Text === */
+  --text:     #F0EDE6;   /* Birincil metin */
+  --text2:    #9B9890;   /* İkincil metin */
+  --text3:    #5C5A56;   /* Pasif / placeholder metin */
+
+  /* === Accent (Altın — YZ özellikleri) === */
+  --accent:        #E8A838;
+  --accent2:       #C4863A;
+  --accent-bg:     rgba(232, 168, 56, 0.08);
+  --accent-border: rgba(232, 168, 56, 0.20);
+
+  /* === Format Renkleri === */
+  --podcast: #9B6FE8;    /* Mor  — Podcast */
+  --article: #5B8EE8;    /* Mavi — Makale  */
+  --video:   #E05050;    /* Kırmızı — Video */
+
+  /* === Durum Renkleri === */
+  --green:  #4CAF82;
+  --teal:   #3DBFAD;
+  --blue:   #5B8EE8;     /* --article ile aynı */
+  --purple: #9B6FE8;     /* --podcast ile aynı */
+  --red:    #E05050;     /* --video ile aynı   */
+
+  /* === Tipografi === */
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans:  'Syne', sans-serif;
+
+  /* === Layout === */
+  --sidebar-width:     220px;
+  --right-panel-width: 300px;
+  --topbar-height:     52px;
+  --radius-sm:  6px;
+  --radius-md:  8px;
+  --radius-lg:  10px;
+
+  /* === Geçiş Süreleri === */
+  --transition-fast:   0.12s ease;
+  --transition-normal: 0.20s ease;
+}

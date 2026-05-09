@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NowFlow — Her Vakit Değerlidir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Syne:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- ===== TOPBAR ===== -->
+  <header class="topbar">
+    <div class="logo">Now<span>Flow</span></div>
+    <p class="tagline">Her Vakit Değerlidir</p>
+    <div class="topbar-right">
+      <div class="streak">
+        <div class="streak-dot"></div>
+        7 günlük seri
+      </div>
+      <div class="avatar">AY</div>
+    </div>
+  </header>
+
+  <!-- ===== APP SHELL ===== -->
+  <div class="app-shell">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+
+      <nav class="sidebar-section">
+        <p class="sidebar-label">Keşfet</p>
+        <a class="nav-item active" href="#" data-page="search">
+          <span class="nav-icon">⚡</span> Akıllı Arama
+        </a>
+        <a class="nav-item" href="#" data-page="podcasts">
+          <span class="nav-icon">🎧</span> Podcast Akışım
+          <span class="nav-badge">3</span>
+        </a>
+        <a class="nav-item" href="#" data-page="articles">
+          <span class="nav-icon">📄</span> Makaleler
+        </a>
+        <a class="nav-item" href="#" data-page="videos">
+          <span class="nav-icon">▶</span> Videolar
+        </a>
+      </nav>
+
+      <hr class="sidebar-divider">
+
+      <nav class="sidebar-section">
+        <p class="sidebar-label">Öğrenim</p>
+        <a class="nav-item" href="#" data-page="notes">
+          <span class="nav-icon">📝</span> Notlarım
+          <span class="nav-badge badge-blue">12</span>
+        </a>
+        <a class="nav-item" href="#" data-page="digest">
+          <span class="nav-icon">✨</span> Haftalık Özet
+          <span class="nav-badge badge-green">Yeni</span>
+        </a>
+        <a class="nav-item" href="#" data-page="progress">
+          <span class="nav-icon">📊</span> İlerleme
+        </a>
+      </nav>
+
+      <hr class="sidebar-divider">
+
+      <nav class="sidebar-section">
+        <p class="sidebar-label">Kategoriler</p>
+        <a class="nav-item" href="#">
+          <span class="category-dot dot-blue"></span> Yazılım
+        </a>
+        <a class="nav-item" href="#">
+          <span class="category-dot dot-green"></span> Girişimcilik
+        </a>
+        <a class="nav-item" href="#">
+          <span class="category-dot dot-purple"></span> Yapay Zeka
+        </a>
+      </nav>
+
+      <!-- Now Playing -->
+      <div class="now-playing" id="nowPlaying">
+        <div class="np-art">🎙</div>
+        <div class="np-info">
+          <p class="np-title">Microservices Mimarisi</p>
+          <p class="np-sub">Lex Fridman Podcast · 34:12</p>
+          <div class="np-progress">
+            <div class="np-progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <div class="np-controls">
+          <button class="np-btn" id="btnPrev" aria-label="Önceki">⏮</button>
+          <button class="np-btn play" id="btnPlay" aria-label="Oynat/Duraklat">▶</button>
+          <button class="np-btn" id="btnNext" aria-label="Sonraki">⏭</button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content" id="mainContent">
+
+      <div id="page-search" class="page-view active">
+        <section class="search-area">
+          <div class="search-row">
+            <span class="search-icon">🔍</span>
+            <input
+              class="search-input"
+              id="searchInput"
+              type="text"
+              placeholder="Hangi konuyu öğrenmek istiyorsun? Örn: microservices..."
+              value="Yapay Zeka Geçmişi"
+            >
+            <button class="search-btn" id="searchBtn">YZ ile Ara</button>
+          </div>
+          <div class="filter-row">
+            <button class="filter-chip active" data-filter="all">Tümü</button>
+            <button class="filter-chip" data-filter="podcast"><span class="filter-dot dot-purple"></span> Podcast</button>
+            <button class="filter-chip" data-filter="article"><span class="filter-dot dot-blue"></span> Makale</button>
+            <button class="filter-chip" data-filter="video"><span class="filter-dot dot-red"></span> Video</button>
+          </div>
+        </section>
+
+        <div class="section-header">
+          <h2 class="section-title">YZ <span>Önerileri</span> — <span id="resultCount">0</span> sonuç</h2>
+        </div>
+
+        <div class="content-list" id="contentList">
+          </div>
+      </div>
+
+      <div id="page-podcasts" class="page-view" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title">Podcast <span>Akışım</span></h2>
+        </div>
+        <div class="placeholder-content">
+          <p>🎧 Kaydettiğin podcastler burada listelenecek.</p>
+        </div>
+      </div>
+
+      <div id="page-articles" class="page-view" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title">Kaydedilen <span>Makaleler</span></h2>
+        </div>
+        <div class="placeholder-content">
+          <p>📄 Daha sonra okumak için ayırdığın makaleler burada görünecek.</p>
+        </div>
+      </div>
+
+      <div id="page-videos" class="page-view" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title">Kaydedilen <span>Videolar</span></h2>
+        </div>
+        <div class="placeholder-content">
+          <p>▶ Daha sonra izlemek için ayırdığın videolar burada görünecek.</p>
+        </div>
+      </div>
+
+<div id="page-notes" class="page-view" style="display: none;">
+    <div class="section-header notes-flex-header">
+        <h2 class="section-title">Tüm <span>Notlarım</span></h2>
+        <button id="btn-trash-page" class="top-trash-btn" style="display: flex; align-items: center; gap: 8px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+            Son Silinenler <!-- bu yazıyı silersen sadece logo kalır-->
+        </button>
+    </div>
+    <div class="placeholder-content" id="active-notes-list">
+        </div>
+</div>
+
+<div id="page-trash" class="page-view" style="display: none;">
+    <div class="section-header notes-flex-header">
+        <h2 class="section-title">Son <span>Silinenler</span></h2>
+        <button id="btn-back-notes" class="top-trash-btn back-btn" style="display: flex; align-items: center; gap: 8px; color: #bbb;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Geri Dön
+        </button>
+    </div>
+    <div class="trash-info-bar">
+        <span class="icon-info"></span> Son silinen notlar 15 gün sonra kalıcı olarak silinir.
+    </div>
+    <div class="placeholder-content" id="trash-notes-list">
+        </div>
+</div>
+
+      <div id="page-digest" class="page-view" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title">Haftalık <span>Özet</span></h2>
+        </div>
+        <div class="placeholder-content">
+          <p>✨ Yapay zeka notlarını 7 günde bir burada podcast'e dönüştürecek.</p>
+        </div>
+      </div>
+
+      <div id="page-progress" class="page-view" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title">Tüm<span>İlerlemem</span></h2>
+        </div>
+        <div class="placeholder-content">
+          <p>Yaptığın içeriklerin sana ne kattığı buradan gözükecek. (Örnek: Diksiyonun gelişti.)</p>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ===== RIGHT PANEL ===== -->
+    <aside class="right-panel">
+
+      <!-- Tabs -->
+      <div class="panel-tabs">
+        <button class="panel-tab active" data-tab="notes">📝 Notlar</button>
+        <button class="panel-tab" data-tab="digest">✨ Özet</button>
+        <button class="panel-tab" data-tab="stats">📊 İstatistik</button>
+      </div>
+
+      <!-- Tab Panels (loaded from partials via JS) -->
+      <div class="panel-content" id="panelContent">
+        <!-- Content injected by js/panel.js -->
+      </div>
+
+    </aside>
+
+  </div><!-- /.app-shell -->
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/data.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/panel.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
