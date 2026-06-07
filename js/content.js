@@ -4,6 +4,17 @@
    Gerçek projede fetchContent() API çağrısı yapar.
    ============================================= */
 
+function buildSafeExternalUrl(platform, query) {
+    // Sadece izin verilen platformlar ve protokoller
+    const safeQuery = encodeURIComponent(query);
+    const urls = {
+        youtube: `https://www.youtube.com/results?search_query=${safeQuery}`,
+        spotify: `https://open.spotify.com/search/${safeQuery}`,
+    };
+    return urls[platform] || null;
+}
+
+
 const FORMAT_LABELS = {
   podcast: '🎧 Podcast',
   article: '📄 Makale',
@@ -16,7 +27,7 @@ const FORMAT_LABELS = {
  * @param {number} index - Animasyon gecikme sırası
  */
 function buildContentCard(item, index) {
-  const tags = item.tags.map(t => `<span class="card-tag">${t}</span>`).join('');
+  const tags = item.tags.map(t => `<span class="card-tag">${Security.escapeHTML(t)}</span>`).join('');
   const stars = '★'.repeat(Math.round(item.score / 20)) + '☆'.repeat(5 - Math.round(item.score / 20));
   const bestBadge = item.best ? `<span class="card-source best">En uygun</span><span class="card-dot">·</span>` : '';
 
@@ -37,20 +48,20 @@ function buildContentCard(item, index) {
          data-index="${index}"
          data-format="${item.format}"
          data-search-query="${encodeURIComponent(item.search_query || item.title)}"
-         data-title="${item.title.replace(/"/g, '&quot;')}"
+         data-title="${Security.escapeHTML(item.title)}"
          role="article"
          tabindex="0">
       <div class="card-top">
-        <h3 class="card-title">${item.title}</h3>
+        <h3 class="card-title">${Security.escapeHTML(item.title)}</h3>
         <span class="format-badge ${item.format}">${FORMAT_LABELS[item.format]}</span>
       </div>
       <div class="card-meta">
-        <span class="card-source">${item.source}</span>
+        <span class="card-source">${Security.escapeHTML(item.source)}</span>
         <span class="card-dot">·</span>
-        <span class="card-duration">${item.duration}</span>
+        <span class="card-duration">${Security.escapeHTML(item.duration)}</span>
         ${bestBadge ? `<span class="card-dot">·</span>${bestBadge}` : ''}
       </div>
-      <p class="card-desc">${item.description}</p>
+      <p class="card-desc">${Security.escapeHTML(item.description)}</p>
       <div class="card-footer">
         <div class="card-tags">${tags}</div>
         <div class="card-action-hint">${actionHint}</div>
@@ -76,6 +87,8 @@ function renderContentList(items) {
 
   // Tıklama olayları
   list.querySelectorAll('.content-card').forEach(card => {
+
+
     card.addEventListener('click', () => {
       list.querySelectorAll('.content-card').forEach(c => c.classList.remove('active'));
       card.classList.add('active');
@@ -86,14 +99,12 @@ function renderContentList(items) {
       const title       = card.getAttribute('data-title');
 
       if (format === 'video') {
-        // Video → Gemini'nin optimize ettiği sorgu ile YouTube'u aç
-        const youtubeUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(searchQuery)}`;
-        window.open(youtubeUrl, '_blank');
+          const url = buildSafeExternalUrl('youtube', searchQuery);
+          if (url) window.open(url, '_blank', 'noopener,noreferrer');
 
       } else if (format === 'podcast') {
-        // Podcast → Gemini'nin optimize ettiği sorgu ile Spotify'ı aç
-        const spotifyUrl = `https://open.spotify.com/search/${encodeURIComponent(searchQuery)}`;
-        window.open(spotifyUrl, '_blank');
+          const url = buildSafeExternalUrl('spotify', searchQuery);
+          if (url) window.open(url, '_blank', 'noopener,noreferrer');
 
       } else if (format === 'article') {
         // Makale → AI özet modalını göster
@@ -107,23 +118,6 @@ function renderContentList(items) {
       if (e.key === 'Enter' || e.key === ' ') card.click();
     });
   });
-}
-
-/**
- * Filtre çiplerine göre içerikleri filtreler.
- */
-function filterContent(filterKey) {
-  const filterMap = {
-    all:     () => true,
-    podcast: item => item.format === 'podcast',
-    article: item => item.format === 'article',
-    video:   item => item.format === 'video',
-    short:   item => parseInt(item.duration) <= 15,
-    turkish: item => item.language === 'tr',
-    top:     item => item.score >= 90,
-  };
-  const fn = filterMap[filterKey] || filterMap.all;
-  return MOCK_CONTENT.filter(fn);
 }
 
 /* =============================================
@@ -187,18 +181,18 @@ async function openArticleModal(title, searchQuery) {
   try {
     // Python API'mizden bu makalenin özetini istiyoruz
     const response = await fetch(
-      `http://127.0.0.1:8000/api/v1/content/summary?title=${encodeURIComponent(title)}&query=${encodeURIComponent(searchQuery)}`
+      `${AppConfig.API_BASE}/api/v1/content/summary?title=${encodeURIComponent(title)}&query=${encodeURIComponent(searchQuery)}`
     );
     const data = await response.json();
 
     // Gelen özeti ve anahtar noktaları modala yaz
     modalBody.innerHTML = `
       <div class="modal-summary">
-        <p class="modal-summary-text">${data.summary}</p>
+        <p class="modal-summary-text">${Security.escapeHTML(data.summary)}</p>
         <div class="modal-key-points">
           <p class="modal-key-points-title">🎯 Öne Çıkan Noktalar</p>
           <ul>
-            ${data.key_points.map(point => `<li>${point}</li>`).join('')}
+            ${data.key_points.map(point => `<li>${Security.escapeHTML(point)}</li>`).join('')}
           </ul>
         </div>
         <div class="modal-footer-actions">
@@ -235,7 +229,7 @@ document.addEventListener('keydown', (e) => {
 async function fetchContent(query) {
   try {
     // Kendi yazdığımız Python sunucusuna istek atıyoruz
-    const response = await fetch(`http://127.0.0.1:8000/api/v1/content/search?q=${encodeURIComponent(query)}`);
+    const response = await fetch(`${AppConfig.API_BASE}/api/v1/content/search?q=${encodeURIComponent(query)}`);
     const data = await response.json();
 
     // Python API'miz şimdilik çok temel veri gönderiyor (id, title, type, duration).
@@ -248,7 +242,7 @@ async function fetchContent(query) {
       duration: item.duration,
       search_query: item.search_query, // YENİ: Gemini'nin platformdaki sorgu için ürettiği optimize arama terimi
       source: "NowFlow AI",
-      description: "Bu içerik Python arka yüzünden başarıyla çekildi!",
+      description: item.description || "",
       tags: ["Python", "FastAPI", query],
       score: 95,
       best: true

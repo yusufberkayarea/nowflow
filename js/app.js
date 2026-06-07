@@ -11,7 +11,7 @@ async function loadAllNotes() {
     
     try {
         // Python (FastAPI) sunucumuzdan notları istiyoruz
-        const response = await fetch('http://127.0.0.1:8000/api/v1/notes');
+        const response = await fetch(`${AppConfig.API_BASE}/api/v1/notes`);
         const notes = await response.json();
 
         if (response.ok) {
@@ -25,14 +25,14 @@ async function loadAllNotes() {
                     noteElement.className = 'note-card'; 
                     noteElement.innerHTML = `
                         <div class="note-header">
-                            <span class="note-source">🎧 ${note.source_type}</span>
+                            <span class="note-source">🎧 ${Security.escapeHTML(note.source_type)}</span>
                             <span class="note-date">${new Date(note.created_at).toLocaleDateString('tr-TR')}</span>
                         </div>
-                        <p class="note-body">${note.content}</p>
+                        <p class="note-body">${Security.escapeHTML(note.content)}</p>
                         <div class="note-footer" style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
-                            <span class="note-timestamp">⏱ ${note.timestamp}</span>
+                            <span class="note-timestamp">⏱ ${Security.escapeHTML(note.timestamp)}</span>
                             
-                            <button class="card-trash-btn delete-btn" data-id="${note.id}" title="Sil">
+                            <button class="card-trash-btn delete-btn" data-id="${Security.escapeHTML(String(note.id))}" title="Sil">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <polyline points="3 6 5 6 21 6"></polyline>
                                     <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
@@ -55,7 +55,7 @@ async function loadAllNotes() {
                         if (!confirm("Bu notu çöp kutusuna taşımak istediğine emin misin?")) return;
 
                         try {
-                            const delResponse = await fetch(`http://127.0.0.1:8000/api/v1/notes/${noteId}`, { method: 'DELETE' });
+                            const delResponse = await fetch(`${AppConfig.API_BASE}/api/v1/notes/${noteId}`, { method: 'DELETE' });
                             if (delResponse.ok) loadAllNotes(); // Silince ekranı yenile
                         } catch (err) {
                             console.error("Silme hatası:", err);
@@ -152,7 +152,7 @@ async function loadTrashNotes() {
     const contentArea = document.getElementById('trash-notes-list');
     
     try {
-        const response = await fetch('http://127.0.0.1:8000/api/v1/notes/trash');
+        const response = await fetch(`${AppConfig.API_BASE}/api/v1/notes/trash`);
         const notes = await response.json();
 
         if (notes.length > 0) {
@@ -170,26 +170,43 @@ async function loadTrashNotes() {
                         </div>
                         
                         <div class="dropdown-container">
-                            <button class="kebab-btn" onclick="toggleDropdown(event, ${note.id})">⋮</button>
+                            <button class="kebab-btn" data-action="toggle" data-note-id="${note.id}">⋮</button>
                             <div id="dropdown-${note.id}" class="dropdown-menu">
-                                <div class="dropdown-item" onclick="restoreNote(${note.id})">
+                                <div class="dropdown-item" data-action="restore" data-note-id="${note.id}">
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg>
                                     Geri Yükle
                                 </div>
-                                <div class="dropdown-item danger" onclick="hardDeleteNote(${note.id})">
+                                <div class="dropdown-item danger" data-action="hard-delete" data-note-id="${note.id}">
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                                     Kalıcı Sil
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <p class="note-body" style="color: #888;">${note.content}</p>
+                    <p class="note-body" style="color: #888;">${Security.escapeHTML(note.content)}</p>
                     <div class="note-footer">
-                        <span>Zaman: ${note.timestamp}</span>
+                        <span>Zaman: ${Security.escapeHTML(note.timestamp)}</span>
                     </div>
                 `;
                 grid.appendChild(noteElement);
             });
+
+grid.addEventListener('click', (e) => {
+    const action  = e.target.closest('[data-action]')?.getAttribute('data-action');
+    const noteId  = e.target.closest('[data-note-id]')?.getAttribute('data-note-id');
+    if (!action) return;
+
+    if (action === 'toggle') {
+        e.stopPropagation();
+        document.querySelectorAll('.dropdown-menu.show').forEach(menu => {
+            if (menu.id !== `dropdown-${noteId}`) menu.classList.remove('show');
+        });
+        document.getElementById(`dropdown-${noteId}`)?.classList.toggle('show');
+    }
+
+    if (action === 'restore')     restoreNote(noteId);
+    if (action === 'hard-delete') hardDeleteNote(noteId);
+});
 
         } else {
             // YENİ: Çizgileri zorla yok et, SVG kullan
@@ -214,37 +231,10 @@ async function loadTrashNotes() {
 }
 
 
-/*-----------------------------------------------
-77777777777777777777777777777777777777777777777777
---------------------------------------------------*/
-// ====== YENİ: ÇÖP KUTUSU İŞLEMLERİ ======
-
-// 3 noktaya tıklanınca menüyü açıp kapatan fonksiyon
-window.toggleDropdown = function(event, id) {
-    event.stopPropagation(); // Tıklamanın sayfanın başka yerine gitmesini engelle
-    
-    // Önce ekranda açık olan başka menü varsa kapat
-    document.querySelectorAll('.dropdown-menu.show').forEach(menu => {
-        if(menu.id !== `dropdown-${id}`) menu.classList.remove('show');
-    });
-    
-    // Tıklanan menüyü aç veya kapat
-    document.getElementById(`dropdown-${id}`).classList.toggle('show');
-}
-
-// Ekranda boş bir yere tıklanınca açık kalan menüleri otomatik kapat
-window.onclick = function(event) {
-    if (!event.target.matches('.kebab-btn')) {
-        document.querySelectorAll('.dropdown-menu.show').forEach(menu => {
-            menu.classList.remove('show');
-        });
-    }
-}
-
 // Notu Geri Yükleme Fonksiyonu
 window.restoreNote = async function(noteId) {
     try {
-        const response = await fetch(`http://127.0.0.1:8000/api/v1/notes/${noteId}/restore`, { method: 'PUT' });
+        const response = await fetch(`${AppConfig.API_BASE}/api/v1/notes/${noteId}/restore`, { method: 'PUT' });
         if (response.ok) {
             loadTrashNotes(); // Çöp kutusunu yenile
         }
@@ -258,7 +248,7 @@ window.hardDeleteNote = async function(noteId) {
     if (!confirm("Bu not kalıcı olarak silinecek ve geri alınamaz. Emin misin?")) return;
 
     try {
-        const response = await fetch(`http://127.0.0.1:8000/api/v1/notes/${noteId}/hard`, { method: 'DELETE' });
+        const response = await fetch(`${AppConfig.API_BASE}/api/v1/notes/${noteId}/hard`, { method: 'DELETE' });
         if (response.ok) {
             loadTrashNotes(); // Çöp kutusunu yenile
         }
@@ -266,3 +256,11 @@ window.hardDeleteNote = async function(noteId) {
         console.error("Kalıcı silme hatası:", error);
     }
 }
+
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.dropdown-container')) {
+        document.querySelectorAll('.dropdown-menu.show').forEach(menu => {
+            menu.classList.remove('show');
+        });
+    }
+});

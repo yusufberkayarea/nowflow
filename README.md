@@ -29,7 +29,7 @@ NowFlow, öğrenmek istediğin konuyu sana üç farklı içerik formatıyla suna
 
 ### Özellikler
 
-- 🔍 **YZ ile Arama** — Google Gemini 2.5 Flash, girilen konuya göre her platform için optimize edilmiş başlıklar ve arama terimleri üretir
+- 🔍 **YZ ile Arama** — Google Gemini 3.5 Flash, girilen konuya göre her platform için optimize edilmiş başlıklar ve arama terimleri üretir
 - 🎧 **Spotify Entegrasyonu** — Podcast kartları, Gemini'nin belirlediği arama terimiyle Spotify'ı açar
 - ▶ **YouTube Entegrasyonu** — Video kartları, Gemini'nin belirlediği arama terimiyle YouTube'u açar
 - 📄 **Platform İçi Makale Özeti** — Makale kartına tıklandığında Gemini tarafından üretilen özet ve anahtar noktalar modal içinde gösterilir; harici siteye gitmek zorunda kalmazsın
@@ -52,7 +52,7 @@ NowFlow, öğrenmek istediğin konuyu sana üç farklı içerik formatıyla suna
 |---|---|
 | Frontend | Vanilla JavaScript, CSS |
 | Backend | Python, FastAPI |
-| Yapay Zeka | Google Gemini 2.5 Flash |
+| Yapay Zeka | Google Gemini 3.5 Flash |
 | Veritabanı | MySQL |
 
 ### Kurulum
@@ -123,7 +123,9 @@ Backend `http://127.0.0.1:8000` adresinde çalışmaya başlar.
 
 #### 6. Frontend'i aç
 
-`index.html` dosyasını tarayıcıda aç (Live Server veya doğrudan dosya olarak).
+`index.html` dosyasını VS Code'da **Live Server** eklentisi ile aç.
+Doğrudan dosya olarak açarsan (`file://`) API istekleri tarayıcı tarafından
+engellenir ve platform çalışmaz.
 
 ### API Uç Noktaları
 
@@ -143,7 +145,7 @@ Backend `http://127.0.0.1:8000` adresinde çalışmaya başlar.
 - Kullanıcı girişi ve kimlik doğrulama henüz yok
 - Podcast ve video önerileri gerçek bağlantılar değil, platform arama yönlendirmesi
 - Filtreler şu an yalnızca frontend tarafında çalışıyor
-- Bu proje aktif geliştirme aşamasındadır; ücretsiz kullanım gözetilerek Google Gemini 2.5 Flash modeli tercih edilmiştir
+- Bu proje aktif geliştirme aşamasındadır; ücretsiz kullanım gözetilerek Google Gemini 3.5 Flash modeli tercih edilmiştir
 
 ---
 
@@ -164,7 +166,7 @@ Example: Searching "history of mathematics" causes Gemini to generate:
 
 ### Features
 
-- 🔍 **AI Search** — Google Gemini 2.5 Flash generates platform-optimized titles and search terms for each content type
+- 🔍 **AI Search** — Google Gemini 3.5 Flash generates platform-optimized titles and search terms for each content type
 - 🎧 **Spotify Integration** — Podcast cards open Spotify with Gemini's optimized search query
 - ▶ **YouTube Integration** — Video cards open YouTube with Gemini's optimized search query
 - 📄 **In-Platform Article Summary** — Clicking an article card shows an AI-generated summary and key points in a modal — no need to leave the platform
@@ -186,7 +188,7 @@ Example: Searching "history of mathematics" causes Gemini to generate:
 |---|---|
 | Frontend | Vanilla JavaScript, CSS |
 | Backend | Python, FastAPI |
-| AI | Google Gemini 2.5 Flash |
+| AI | Google Gemini 3.5 Flash |
 | Database | MySQL |
 
 ### Setup
@@ -257,7 +259,9 @@ The backend will be available at `http://127.0.0.1:8000`.
 
 #### 6. Open the frontend
 
-Open `index.html` in your browser (via Live Server or directly as a file).
+Open `index.html` using the **Live Server** extension in VS Code.
+Opening it directly as a file (`file://`) will cause the browser to block
+all API requests and the platform will not function.
 
 ### API Endpoints
 
@@ -277,7 +281,7 @@ Open `index.html` in your browser (via Live Server or directly as a file).
 - No user authentication system yet
 - Podcast and video recommendations redirect to platform search results, not direct links
 - Filters currently work on the frontend side only
-- This project is under active development; Google Gemini 2.5 Flash is used to stay within the free tier
+- This project is under active development; Google Gemini 3.5 Flash is used to stay within the free tier
 
 ---
 
@@ -297,6 +301,8 @@ nowflow/
 │   ├── components.css
 │   └── animations.css
 └── js/
+    ├── utils.js
+    ├── config.js
     ├── data.js
     ├── content.js
     ├── panel.js

@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self';
+             script-src 'self';
+             style-src 'self' https://fonts.googleapis.com 'unsafe-inline';
+             font-src 'self' https://fonts.gstatic.com;
+             connect-src http://127.0.0.1:8000;
+             base-uri 'self';
+             form-action 'self';
+             frame-ancestors 'none';
+             object-src 'none';">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NowFlow — Her Vakit Değerlidir</title>
@@ -112,6 +122,7 @@
               class="search-input"
               id="searchInput"
               type="text"
+              maxlength="200"
               placeholder="Hangi konuyu öğrenmek istiyorsun? Örn: microservices..."
               value="Yapay Zeka Geçmişi"
             >
@@ -233,11 +244,13 @@
   </div><!-- /.app-shell -->
 
   <!-- ===== SCRIPTS ===== -->
-  <script src="js/data.js"></script>
-  <script src="js/content.js"></script>
-  <script src="js/panel.js"></script>
-  <script src="js/player.js"></script>
-  <script src="js/app.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/content.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/player.js"></script>
+<script src="js/app.js"></script>
 
 </body>
 </html>

@@ -1,71 +1,10 @@
 /* =============================================
-   data.js — Mock Veri
-   Gerçek projede bu veriler Spring Boot API'den gelecek.
-   API entegrasyonu hazır olduğunda bu dosyayı kaldır.
+   GEÇİCİ MOCK (SAHTE) VERİLER
+   Bu dosya arayüz (UI) geliştirme ve test süreçleri 
+   için oluşturulmuştur. Python (FastAPI) sunucusu 
+   ve veritabanı entegrasyonları tam olarak sağlandığında 
+   bu dosya projeden kaldırılacaktır.
    ============================================= */
-
-const MOCK_CONTENT = [
-  {
-    id: 1,
-    format: 'podcast',
-    title: 'Monolith\'ten Microservices\'e: Gerçek Dünya Deneyimleri',
-    source: 'Software Engineering Daily',
-    duration: '42 dk',
-    best: true,
-    description: 'Netflix ve Uber\'in monolitik yapıdan mikroservise geçiş süreçleri, servis sınırlarını belirleme stratejileri ve yaşanan başarısızlık hikâyeleri anlatılıyor.',
-    tags: ['microservices', 'architecture'],
-    score: 98,
-    language: 'en',
-  },
-  {
-    id: 2,
-    format: 'article',
-    title: 'Spring Boot ile API Gateway Nasıl Kurulur?',
-    source: 'Baeldung',
-    duration: '12 dk okuma',
-    best: false,
-    description: 'Spring Cloud Gateway, rate limiting, authentication ve load balancing konularını adım adım açıklayan kapsamlı bir rehber.',
-    tags: ['spring-boot', 'java'],
-    score: 91,
-    language: 'en',
-  },
-  {
-    id: 3,
-    format: 'video',
-    title: 'Event-Driven Architecture: RabbitMQ ve Kafka Karşılaştırması',
-    source: 'TechWorld with Nana',
-    duration: '28 dk',
-    best: false,
-    description: 'Message broker seçimi, kuyruk yapıları ve pub/sub pattern\'larını görsel anlatımlarla derinlemesine inceliyor.',
-    tags: ['kafka', 'rabbitmq'],
-    score: 87,
-    language: 'en',
-  },
-  {
-    id: 4,
-    format: 'article',
-    title: 'Veritabanı Tasarımında Normalizasyon vs Denormalizasyon',
-    source: 'Martin Fowler Blog',
-    duration: '18 dk okuma',
-    best: false,
-    description: 'Mikroservis veritabanı izolasyonu, polyglot persistence ve performans dengesi üzerine görüşler.',
-    tags: ['database', 'postgresql'],
-    score: 95,
-    language: 'en',
-  },
-  {
-    id: 5,
-    format: 'podcast',
-    title: 'Domain-Driven Design ile Servis Sınırlarını Belirlemek',
-    source: 'The Changelog',
-    duration: '55 dk',
-    best: false,
-    description: 'Bounded context, aggregate root ve value object kavramları servis mimarisiyle nasıl eşleştiriliyor?',
-    tags: ['DDD', 'architecture'],
-    score: 89,
-    language: 'en',
-  },
-];
 
 const MOCK_NOTES = [
   {
@@ -114,7 +53,7 @@ const MOCK_DIGEST = {
     period: '7–14 Nisan 2026',
     noteCount: 12,
     contentCount: 4,
-    summary: 'Bu hafta <strong>mikroservis mimarisi</strong> üzerine yoğunlaştın. Notlarına göre en kritik çıkarımın, servis izolasyonunun veritabanı düzeyinde de sağlanması gerektiği. Circuit breaker ve API Gateway pattern\'larını tekrar etmeni öneriyor.',
+    summary: 'Bu hafta **mikroservis mimarisi** üzerine yoğunlaştın. Notlarına göre en kritik çıkarımın, servis izolasyonunun veritabanı düzeyinde de sağlanması gerektiği. Circuit breaker ve API Gateway pattern\'larını tekrar etmeni öneriyor.',
     topics: ['Microservices', 'Circuit Breaker', 'API Gateway', 'Kafka', 'DDD'],
   },
   history: [
