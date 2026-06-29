@@ -331,4 +331,4 @@ nowflow/
 
 ## 📄 Lisans / License
 
-MIT
+PolyForm Noncommercial 1.0.0
