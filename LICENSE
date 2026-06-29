@@ -1,21 +1,53 @@
-MIT License
+Copyright (c) 2026 Yusuf Berkay Dilmaç
+Project: NowFlow
 
-Copyright (c) 2026 yusufberkayarea
+This software is licensed under the PolyForm Noncommercial License 1.0.0.
+A copy of the license is included below.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+---
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+PolyForm Noncommercial License 1.0.0
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+<https://polyformproject.org/licenses/noncommercial/1.0.0>
+
+## Acceptance
+
+In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
+
+## Copyright License
+
+The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose. However, you may only distribute the software according to Distribution License.
+
+## Distribution License
+
+The licensor grants you an additional copyright license to distribute copies of the software. Your license to distribute covers distributing the software with changes and new works permitted by Copyright License.
+
+## Notices
+
+You must ensure that anyone who gets a copy of any part of the software from you also gets a copy of these terms or the URL for them above, as well as copies of any plain-text lines beginning with Required Notice that the licensor provided with the software. For example:
+
+Required Notice: Copyright (c) 2026 Yusuf Berkay Dilmaç
+
+## Noncommercial Purposes
+
+Any noncommercial purpose is a permitted purpose.
+
+## Commercial Purposes
+
+Any commercial purpose is not a permitted purpose. This includes, without limitation:
+
+* using the software to provide a product or service that you offer for a fee;
+* using the software to provide a product or service that is supported by advertising or other commercial revenue;
+* using the software to run a business;
+* using the software to support a business;
+* selling the software;
+* licensing the software for a fee;
+* using the software for a purpose that competes with the licensor's business.
+
+## No Other Rights
+
+Each license does not include any rights to patents or trademarks.
+
+## No Warranty
+
+As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.
